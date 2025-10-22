@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import type { PizzaBlockProps } from "../../interfaces/PizzaBlockI";
 
 const PizzaBlock: React.FC<PizzaBlockProps> = ({

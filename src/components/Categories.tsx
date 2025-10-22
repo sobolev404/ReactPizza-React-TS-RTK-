@@ -1,8 +1,9 @@
+import React from "react";
+
 interface CategoriesProps {
   activeCategoryIndex: number;
   setActiveCategoryIndex: (arg: number) => void;
 }
-
 const Categories: React.FC<CategoriesProps> = ({
   activeCategoryIndex,
   setActiveCategoryIndex,

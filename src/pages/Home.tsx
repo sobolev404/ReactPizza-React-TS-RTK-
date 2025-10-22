@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import type { PizzaBlockProps } from "../interfaces/PizzaBlockI";
 import Categories from "../components/Categories";
 import PizzaBlockSkeleton from "../components/PizzaBlock/PizzaBlockSkeleton";
