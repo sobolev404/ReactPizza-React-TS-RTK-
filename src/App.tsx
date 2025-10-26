@@ -13,7 +13,7 @@ interface SearchContextType {
 
 export const SearchContext = createContext<SearchContextType>({
   searchQuery: "",
-  setSearchQuery: () => {},
+  setSearchQuery: () => { },
 });
 
 function App() {

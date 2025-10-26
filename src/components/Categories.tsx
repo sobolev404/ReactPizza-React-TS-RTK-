@@ -1,13 +1,17 @@
 import React from "react";
 
-interface CategoriesProps {
-  activeCategoryIndex: number;
-  setActiveCategoryIndex: (arg: number) => void;
-}
-const Categories: React.FC<CategoriesProps> = ({
-  activeCategoryIndex,
-  setActiveCategoryIndex,
-}) => {
+import { setActiveCategoryIndex } from "../redux/slices/filterSlice";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+
+const Categories: React.FC = ({}) => {
+  const dispatch = useAppDispatch();
+  const setCategory = (index: number) => {
+    dispatch(setActiveCategoryIndex(index));
+  };
+  const activeCategoryIndex = useAppSelector(
+    (state) => state.filter.activeCategoryIndex
+  );
+
   const categories: string[] = [
     "Все",
     "Мясные",
@@ -24,7 +28,7 @@ const Categories: React.FC<CategoriesProps> = ({
           <li
             key={item}
             className={activeCategoryIndex === index ? "active" : ""}
-            onClick={() => setActiveCategoryIndex(index)}
+            onClick={() => setCategory(index)}
           >
             {item}
           </li>

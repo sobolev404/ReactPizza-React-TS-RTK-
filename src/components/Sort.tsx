@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
+import { setActiveSortOptionIndex } from "../redux/slices/filterSlice";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
 
-interface SortProps {
-  activeSortOptionIndex: number;
-  setActiveSortOptionIndex: (arg: number) => void;
-}
+const Sort: React.FC = ({}) => {
+  const dispatch = useAppDispatch();
+  const setSort = (index: number) => {
+    dispatch(setActiveSortOptionIndex(index));
+  };
+  const activeSortOptionIndex = useAppSelector(
+    (state) => state.filter.activeSortOptionIndex
+  );
 
-const Sort: React.FC<SortProps> = ({
-  activeSortOptionIndex,
-  setActiveSortOptionIndex,
-}) => {
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   const sortOptions: string[] = ["популярности", "цене", "алфавиту"];
@@ -54,7 +56,7 @@ const Sort: React.FC<SortProps> = ({
                 key={option}
                 className={activeSortOptionIndex === i ? "active" : ""}
                 onClick={() => {
-                  setActiveSortOptionIndex(i);
+                  setSort(i);
                   setIsVisible(false);
                 }}
               >

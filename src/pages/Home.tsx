@@ -5,16 +5,18 @@ import PizzaBlockSkeleton from "../components/PizzaBlock/PizzaBlockSkeleton";
 import PizzaBlock from "../components/PizzaBlock/PizzaBlock";
 import Sort from "../components/Sort";
 import { SearchContext } from "../App";
-
+import { useAppSelector } from "../redux/hooks";
 const Home: React.FC = () => {
+  const { activeCategoryIndex, activeSortOptionIndex } = useAppSelector(
+    (state) => state.filter
+  );
+
   const [fetchedPizza, setFetchedPizza] = useState<PizzaBlockProps[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const [activeCategoryIndex, setActiveCategoryIndex] = useState<number>(0);
-  const [activeSortOptionIndex, setActiveSortOptionIndex] = useState<number>(0);
-
   const sortOptions: string[] = ["rating", "price", "title"];
   const { searchQuery } = useContext(SearchContext);
+
   useEffect(() => {
     async function fetchPizza(): Promise<void> {
       try {
@@ -48,14 +50,8 @@ const Home: React.FC = () => {
   return (
     <div className="container">
       <div className="content__top">
-        <Categories
-          activeCategoryIndex={activeCategoryIndex}
-          setActiveCategoryIndex={setActiveCategoryIndex}
-        />
-        <Sort
-          activeSortOptionIndex={activeSortOptionIndex}
-          setActiveSortOptionIndex={setActiveSortOptionIndex}
-        />
+        <Categories />
+        <Sort />
       </div>
       <h2 className="content__title">Все пиццы</h2>
       <div className="content__items">
